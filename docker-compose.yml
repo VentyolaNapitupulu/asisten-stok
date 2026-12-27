@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      KUNCI_ADMIN: "${KUNCI_ADMIN:?Set KUNCI_ADMIN in the host environment}"
+      KUNCI_STAF: "${KUNCI_STAF:?Set KUNCI_STAF in the host environment}"
+      OLLAMA_URL: "http://host.docker.internal:11434/api/generate"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - "./data:/app/data"

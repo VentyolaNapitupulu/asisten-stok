@@ -19,7 +19,10 @@ FILE_REKOMENDASI = FOLDER_PROYEK / "data" / "rekomendasi_stok.csv"
 FILE_BERSIH = FOLDER_PROYEK / "data" / "bersih.csv"
 FOLDER_UI = FOLDER_PROYEK / "static"
 JUMLAH_PER_HALAMAN = 20
-URL_OLLAMA = "http://127.0.0.1:11434/api/generate"
+URL_OLLAMA = os.getenv(
+    "OLLAMA_URL",
+    "http://127.0.0.1:11434/api/generate",
+)
 MODEL_OLLAMA = "llama3.2"
 
 app = FastAPI(title="API Rekomendasi Stok")
