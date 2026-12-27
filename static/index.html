@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Asisten Stok Toko</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <p class="eyebrow">Asisten stok toko</p>
+        <h1>Rekomendasi stok</h1>
+        <p>Lihat barang yang perlu dipesan dan periksa detail per StockCode.</p>
+      </header>
+
+      <section class="notice" aria-label="Catatan asumsi">
+        <strong>Catatan:</strong> stok saat ini dan lead time adalah asumsi demo.
+        Nilai awalnya 20 unit dan 7 hari, dapat diubah per produk di
+        <code>data/asumsi_stok.csv</code>.
+      </section>
+
+      <section class="panel" aria-labelledby="auth-heading">
+        <h2 id="auth-heading">Akses API</h2>
+        <label for="api-key">API key</label>
+        <div class="form-row">
+          <input id="api-key" type="password" autocomplete="off" placeholder="Masukkan API key">
+          <button id="load-button" type="button">Muat daftar PESAN</button>
+        </div>
+        <p class="hint">Kunci dikirim ke API untuk permintaan ini dan tidak disimpan halaman.</p>
+        <p id="role-label" class="hint" hidden></p>
+      </section>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+
+      <section class="panel" aria-labelledby="list-heading">
+        <h2 id="list-heading">Barang berstatus PESAN</h2>
+        <div class="list-tabs" role="tablist" aria-label="Jenis daftar barang">
+          <button id="pesan-tab" type="button" role="tab" aria-selected="true">Barang PESAN</button>
+          <button id="all-items-tab" type="button" role="tab" aria-selected="false" hidden>Semua barang</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama barang</th>
+                <th>StockCode</th>
+                <th>Status</th>
+                <th>Stok saat ini</th>
+                <th>Reorder point</th>
+              </tr>
+            </thead>
+            <tbody id="recommendations"></tbody>
+          </table>
+        </div>
+        <p id="total-count">Jumlah total: belum dimuat.</p>
+        <nav class="page-controls" aria-label="Navigasi halaman daftar PESAN">
+          <button id="previous-page" type="button" disabled>Sebelumnya</button>
+          <span id="page-info">Halaman -</span>
+          <button id="next-page" type="button" disabled>Berikutnya</button>
+        </nav>
+      </section>
+
+      <section class="panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">Cari detail barang</h2>
+        <label for="stock-code">StockCode</label>
+        <div class="form-row">
+          <input id="stock-code" type="search" placeholder="Contoh: 22984">
+          <button id="search-button" type="button">Lihat detail</button>
+        </div>
+        <dl id="detail" class="detail-grid" hidden></dl>
+        <button id="explain-button" type="button" disabled>Jelaskan</button>
+        <p id="explanation-source" class="hint" hidden></p>
+        <p id="explanation-text" class="explanation" hidden></p>
+      </section>
+    </main>
+  </body>
+</html>
