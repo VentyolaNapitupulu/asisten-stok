@@ -126,6 +126,27 @@ Buka `http://127.0.0.1:8000/`, masukkan API key pada halaman, lalu muat daftar. 
 
 Untuk menghentikan server, tekan `Ctrl+C` pada jendela PowerShell tempat server berjalan.
 
+## Menjalankan dengan Docker Compose
+
+Docker image hanya berisi API dan berkas `static/`. Folder `data/` tidak disalin ke image; Compose memasang folder lokal `data/` ke `/app/data` di container agar CSV dan asumsi tetap tersimpan di host. Siapkan data rekomendasi di folder tersebut sebelum menggunakan API.
+
+Atur `KUNCI_ADMIN` dan `KUNCI_STAF` di environment host atau melalui secret manager sebelum menjalankan Compose. Compose berhenti dengan pesan kesalahan bila salah satu variabel tidak tersedia. Kunci tidak disimpan di Dockerfile atau `docker-compose.yml`.
+
+Jalankan dari folder proyek:
+
+```powershell
+docker compose up --build -d
+docker compose ps
+```
+
+API tersedia di `http://127.0.0.1:8000/`. Jika port 8000 sudah dipakai, atur `API_PORT` pada environment host ke port lain sebelum menjalankan Compose. Ollama tetap berjalan di laptop; di dalam container API mengaksesnya melalui `host.docker.internal:11434`. Pastikan Ollama menerima koneksi dari container pada port tersebut dan batasi akses jaringan dengan firewall. Periksa log dengan `docker compose logs -f api`, lalu hentikan layanan dengan `docker compose down`. Folder `data/` tetap berada di host.
+
+Untuk tes otomatis, gunakan lingkungan Python proyek di host:
+
+```powershell
+python -m pytest -q
+```
+
 ## Hasil pengujian
 
 - Tes otomatis: **25 tes lulus** dengan `python -m pytest -q`. Tes API tidak memerlukan Ollama aktif.
