@@ -96,7 +96,7 @@ API menggunakan Ollama lokal (`llama3.2`, alamat lokal `http://127.0.0.1:11434`)
 2. Stok cukup untuk lead time tetapi masih pada atau di bawah reorder point karena safety stock.
 3. Status `AMAN` karena stok di atas reorder point.
 
-Kode membulatkan rata-rata penjualan per hari, kebutuhan selama menunggu, dan stok sebelum mengirim fakta ke model. Ollama hanya merapikan kalimat berdasarkan fakta dan alasan itu. Jika jawaban dimulai dengan satu baris yang diawali `Berikut` dan diakhiri `:`, baris pembuka tersebut dibuang. Sisa jawaban tetap diperiksa: harus dua kalimat, mempertahankan alasan/status, tidak menambah angka atau saran, dan lulus pemeriksaan format. Jika Ollama tidak tersedia atau jawaban gagal diperiksa, API menggunakan kalimat template yang dibuat kode.
+Kode membulatkan rata-rata penjualan per hari, kebutuhan selama menunggu, dan stok sebelum mengirim fakta ke model. Ollama hanya merapikan kalimat berdasarkan fakta dan alasan itu. Jika jawaban dimulai dengan satu baris yang diawali `Berikut` dan diakhiri `:`, baris pembuka tersebut dibuang. Sisa jawaban tetap diperiksa: harus dua kalimat, urutan semua angkanya harus sama persis dengan sumber, klausa alasan wajib harus muncul utuh, status/alasan harus tetap sesuai, tidak boleh ada saran tambahan, dan format harus valid. Jika Ollama tidak tersedia atau jawaban gagal diperiksa, API menggunakan kalimat template yang dibuat kode.
 
 ## Menyiapkan dan menjalankan
 
@@ -149,8 +149,8 @@ python -m pytest -q
 
 ## Hasil pengujian
 
-- Tes otomatis: **25 tes lulus** dengan `python -m pytest -q`. Tes API tidak memerlukan Ollama aktif.
-- Uji Ollama lokal pada **5 sampel** StockCode `22984`, `16010`, `84347`, `17003`, dan `84077`: **5 dari 5** lolos pemeriksaan pada uji tersebut. Sampel ini bukan seluruh barang dan hasilnya bukan jaminan semua jawaban model akan lolos.
+- Tes otomatis: **27 tes lulus** dengan `python -m pytest -q`. Tes API tidak memerlukan Ollama aktif.
+- Uji Ollama lokal pada **6 sampel** StockCode `22984`, `16010`, `84347`, `17003`, `84077`, dan `21206`: **6 dari 6** lolos pemeriksaan pada uji terakhir. Panggilan pertama untuk `22984` tidak menghasilkan respons; percobaan ulang berhasil. Sampel ini bukan seluruh barang dan hasilnya bukan jaminan semua jawaban model akan lolos.
 
 ## Keterbatasan
 

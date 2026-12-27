@@ -297,6 +297,70 @@ def test_penjelasan_ai_diterima_jika_tidak_menambah_angka(client, monkeypatch):
     assert response.json()["Status"] == "PESAN"
 
 
+def test_penjelasan_ai_menolak_angka_dengan_urutan_tertukar(client, monkeypatch):
+    class ResponsOllama:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps(
+                {
+                    "response": (
+                        "Rata-rata penjualan 14 unit per hari. Kebutuhan 2 unit "
+                        "dan stok 7 unit; stok kurang dari kebutuhan selama lead time."
+                    )
+                }
+            ).encode()
+
+    monkeypatch.setattr(
+        api.urllib.request,
+        "urlopen",
+        lambda *args, **kwargs: ResponsOllama(),
+    )
+    response = client.post(
+        "/rekomendasi/ITEM-PESAN/penjelasan",
+        headers={"X-API-Key": "admin-uji-123"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["sumber"] == "Template"
+
+
+def test_penjelasan_ai_menolak_klausa_yang_mengubah_makna(client, monkeypatch):
+    class ResponsOllama:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps(
+                {
+                    "response": (
+                        "Rata-rata penjualan 2 unit per hari. Kebutuhan 14 unit "
+                        "dan stok 7 unit; stok tidak kurang dari kebutuhan selama lead time."
+                    )
+                }
+            ).encode()
+
+    monkeypatch.setattr(
+        api.urllib.request,
+        "urlopen",
+        lambda *args, **kwargs: ResponsOllama(),
+    )
+    response = client.post(
+        "/rekomendasi/ITEM-PESAN/penjelasan",
+        headers={"X-API-Key": "admin-uji-123"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["sumber"] == "Template"
+
+
 def test_penjelasan_ai_membuang_pembuka_berikut_yang_diakhiri_titik_dua(
     client, monkeypatch
 ):

@@ -4,7 +4,6 @@ import os
 import re
 import urllib.error
 import urllib.request
-from collections import Counter
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from functools import lru_cache
 from pathlib import Path
@@ -305,6 +304,7 @@ def buat_penjelasan_ai(kalimat_sumber, alasan_wajib, klausa_alasan_wajib):
         or "\n" in kalimat
         or ":" in kalimat
         or not alasan_dipertahankan
+        or klausa_alasan_wajib not in kalimat
         or re.search(
             r"\b(?:sebaiknya|seharusnya|disarankan|sarankan|saran|cobalah|segera|"
             r"pertimbangkan|jangan|harus|perlu)\b",
@@ -314,20 +314,13 @@ def buat_penjelasan_ai(kalimat_sumber, alasan_wajib, klausa_alasan_wajib):
     ):
         return None
 
-    angka_sumber = Counter(
+    angka_sumber = [
         angka_dikenal(nilai) for nilai in angka_di_teks(kalimat_sumber)
-    )
-    angka_jawaban = Counter(
+    ]
+    angka_jawaban = [
         angka_dikenal(nilai) for nilai in angka_di_teks(kalimat)
-    )
-    if any(angka_jawaban[angka] < jumlah for angka, jumlah in angka_sumber.items()):
-        return None
-    angka_di_data = set(angka_sumber)
-    angka_di_data.discard(None)
-    if any(
-        angka_dikenal(angka) not in angka_di_data
-        for angka in angka_di_teks(kalimat)
-    ):
+    ]
+    if angka_jawaban != angka_sumber:
         return None
     return kalimat
 
